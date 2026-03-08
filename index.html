@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2013 Nissan GT-R R35 — Vehicle Information Package</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.6; }
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 60px 20px; text-align: center; border-bottom: 3px solid #c0392b; }
+  .hero h1 { font-size: 2.8em; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
+  .hero .subtitle { font-size: 1.2em; color: #e74c3c; margin-top: 8px; font-weight: 600; }
+  .hero .tagline { color: #888; margin-top: 12px; font-size: 1em; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  section { margin: 40px 0; }
+  h2 { font-size: 1.6em; color: #e74c3c; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+  h3 { font-size: 1.2em; color: #f0f0f0; margin: 16px 0 8px; }
+  .card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .card:hover { border-color: #c0392b; transition: border-color 0.3s; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .spec-item { display: flex; justify-content: space-between; padding: 8px 12px; background: #111; border-radius: 6px; }
+  .spec-label { color: #888; font-size: 0.9em; }
+  .spec-value { color: #fff; font-weight: 600; }
+  .mod-category { margin-bottom: 16px; }
+  .mod-category h3 { color: #e74c3c; font-size: 1.05em; margin-bottom: 6px; }
+  .mod-category ul { list-style: none; padding-left: 0; }
+  .mod-category li { padding: 4px 0 4px 20px; position: relative; color: #ccc; }
+  .mod-category li::before { content: "▸"; position: absolute; left: 0; color: #e74c3c; }
+  .power-banner { background: linear-gradient(90deg, #1a1a1a, #2d1a1a, #1a1a1a); border: 2px solid #e74c3c; border-radius: 12px; padding: 30px; text-align: center; margin: 30px 0; }
+  .power-number { font-size: 3.5em; font-weight: 800; color: #e74c3c; }
+  .power-unit { font-size: 1.2em; color: #888; }
+  .tune-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .tune-card { background: #111; border: 1px solid #333; border-radius: 8px; padding: 16px; text-align: center; }
+  .tune-card .label { color: #888; font-size: 0.85em; text-transform: uppercase; }
+  .tune-card .value { font-size: 1.8em; font-weight: 700; color: #fff; margin: 4px 0; }
+  .contact-box { background: linear-gradient(135deg, #1a2a1a, #1a1a2e); border: 2px solid #27ae60; border-radius: 12px; padding: 28px; }
+  .contact-box h2 { color: #27ae60; border-bottom-color: #27ae60; }
+  .contact-detail { padding: 8px 0; display: flex; align-items: center; gap: 10px; }
+  .contact-detail .icon { font-size: 1.2em; }
+  .contact-detail a { color: #3498db; text-decoration: none; }
+  .contact-detail a:hover { text-decoration: underline; }
+
+  /* Photo Gallery */
+  .photo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 20px 0; }
+  .photo-gallery img { width: 100%; height: auto; border-radius: 8px; cursor: pointer; transition: transform 0.2s; border: 2px solid #222; }
+  .photo-gallery img:hover { transform: scale(1.02); border-color: #e74c3c; }
+
+  /* Lightbox */
+  .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; cursor: pointer; }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 8px; }
+  .lightbox-close { position: fixed; top: 20px; right: 30px; color: #fff; font-size: 2em; cursor: pointer; z-index: 1001; }
+  .lightbox-nav { position: fixed; top: 50%; color: #fff; font-size: 3em; cursor: pointer; z-index: 1001; user-select: none; padding: 20px; }
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+
+  /* Video Embeds */
+  .video-wrapper { position: relative; width: 100%; max-width: 560px; margin: 20px auto; border-radius: 12px; overflow: hidden; background: #111; }
+  .video-wrapper iframe { width: 100%; border: none; display: block; }
+
+  .listing-note { background: #2d2d1a; border: 1px solid #f39c12; border-radius: 8px; padding: 16px; margin: 20px 0; color: #f1c40f; font-size: 0.95em; }
+  .listing-note strong { color: #f39c12; }
+  .footer { text-align: center; padding: 30px; color: #555; font-size: 0.85em; border-top: 1px solid #222; margin-top: 40px; }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8em; }
+    .spec-grid { grid-template-columns: 1fr; }
+    .tune-grid { grid-template-columns: 1fr; }
+    .power-number { font-size: 2.5em; }
+    .photo-gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>2013 Nissan GT-R</h1>
+  <div class="subtitle">R35 — Deep Blue Pearl</div>
+  <div class="tagline">1,021 WHP Race Build by Taylor'd Tuning • 29,700 Chassis Miles</div>
+</div>
+
+<div class="container">
+
+  <!-- POWER BANNER -->
+  <div class="power-banner">
+    <div class="power-number">1,021 WHP</div>
+    <div class="power-unit">834 WTQ — Built &amp; Tuned by Taylor'd Tuning</div>
+    <div class="tune-grid">
+      <div class="tune-card">
+        <div class="label">Street Tune</div>
+        <div class="value">750</div>
+        <div class="label">WHP</div>
+      </div>
+      <div class="tune-card">
+        <div class="label">Mid Tune</div>
+        <div class="value">850</div>
+        <div class="label">WHP</div>
+      </div>
+      <div class="tune-card" style="border-color: #e74c3c;">
+        <div class="label">Race Tune</div>
+        <div class="value" style="color: #e74c3c;">1,021</div>
+        <div class="label">WHP / 834 WTQ</div>
+      </div>
+    </div>
+    <p style="margin-top: 16px; color: #888; font-size: 0.9em;">3 EcuTek tunes by Taylor Curtis — switchable via EcuTek ProECU</p>
+  </div>
+
+  <!-- PHOTOS -->
+  <section>
+    <h2>Vehicle Photos (19 Images)</h2>
+    <p style="color: #888; margin-bottom: 12px;">Click any photo to view full-size. Use arrows to navigate.</p>
+    <div class="photo-gallery">
+      <img src="photos/photo01.jpg" alt="Rear 3/4 exterior - Deep Blue Pearl" onclick="openLightbox(0)">
+      <img src="photos/photo02.jpg" alt="Engine bay - Built VR38" onclick="openLightbox(1)">
+      <img src="photos/photo03.jpg" alt="Dyno results graph" onclick="openLightbox(2)">
+      <img src="photos/photo04.jpg" alt="Vehicle detail" onclick="openLightbox(3)">
+      <img src="photos/photo05.jpg" alt="Vehicle detail" onclick="openLightbox(4)">
+      <img src="photos/photo06.jpg" alt="Vehicle detail" onclick="openLightbox(5)">
+      <img src="photos/photo07.jpg" alt="Vehicle detail" onclick="openLightbox(6)">
+      <img src="photos/photo08.jpg" alt="Vehicle detail" onclick="openLightbox(7)">
+      <img src="photos/photo09.jpg" alt="Vehicle detail" onclick="openLightbox(8)">
+      <img src="photos/photo10.jpg" alt="Vehicle detail" onclick="openLightbox(9)">
+      <img src="photos/photo11.jpg" alt="Vehicle detail" onclick="openLightbox(10)">
+      <img src="photos/photo12.jpg" alt="Vehicle detail" onclick="openLightbox(11)">
+      <img src="photos/photo13.jpg" alt="Vehicle detail" onclick="openLightbox(12)">
+      <img src="photos/photo14.jpg" alt="Vehicle detail" onclick="openLightbox(13)">
+      <img src="photos/photo15.jpg" alt="Vehicle detail" onclick="openLightbox(14)">
+      <img src="photos/photo16.jpg" alt="Vehicle detail" onclick="openLightbox(15)">
+      <img src="photos/photo17.jpg" alt="Vehicle detail" onclick="openLightbox(16)">
+      <img src="photos/photo18.jpg" alt="Vehicle detail" onclick="openLightbox(17)">
+      <img src="photos/photo19.jpg" alt="Vehicle detail" onclick="openLightbox(18)">
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <span class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); navigateLightbox(-1)">&#10094;</span>
+    <img id="lightbox-img" src="" alt="Full size photo">
+    <span class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); navigateLightbox(1)">&#10095;</span>
+  </div>
+
+  <!-- VIDEOS -->
+  <section>
+    <h2>Videos — Dyno &amp; Build Content</h2>
+
+    <div class="card">
+      <h3>🎬 Video 1: "1000hp GTR on the Dyno" (6:23)</h3>
+      <p style="color: #888; margin-bottom: 8px;">Posted December 16, 2024 by Taylor'd Tuning — 3K views, 109 reactions</p>
+      <p style="color: #ccc; margin-bottom: 16px;">"More dyno activities with this 2013 GTR Racecar on his new built long block, Shep Trans, and parts from Boost Logic, Injector Dynamics, EcuTek, AMS Performance, Driveshaft Shop. It came stock with the goal of 1000+ whp for the racetrack."</p>
+      <div class="video-wrapper">
+        <video controls preload="metadata" poster="" style="width:100%; max-width:560px; border-radius:12px;">
+          <source src="videos/video1_dyno.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎬 Video 2: GTR Cold Weather Activities (Reel)</h3>
+      <p style="color: #888; margin-bottom: 8px;">Posted by Taylor'd Tuning — 18 reactions</p>
+      <p style="color: #ccc; margin-bottom: 16px;">"Like always, stay tuned! Nothing like GTR activities in the cold."</p>
+      <div class="video-wrapper">
+        <video controls preload="metadata" poster="" style="width:100%; max-width:560px; border-radius:12px;">
+          <source src="videos/video2_reel.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎬 Video 3: Street Car Market Listing Video (6:23)</h3>
+      <p style="color: #888; margin-bottom: 16px;">Full dyno session video included in the sale listing — shows the car making power on the Mainline AWD dyno.</p>
+      <div class="video-wrapper">
+        <video controls preload="metadata" poster="" style="width:100%; max-width:560px; border-radius:12px;">
+          <source src="videos/video3_listing.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTORY SPECS -->
+  <section>
+    <h2>Factory Specifications (2013 GT-R R35)</h2>
+    <div class="card">
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Year / Make / Model</span><span class="spec-value">2013 Nissan GT-R</span></div>
+        <div class="spec-item"><span class="spec-label">Platform</span><span class="spec-value">R35</span></div>
+        <div class="spec-item"><span class="spec-label">Color</span><span class="spec-value">Deep Blue Pearl</span></div>
+        <div class="spec-item"><span class="spec-label">Chassis Miles</span><span class="spec-value">29,700</span></div>
+        <div class="spec-item"><span class="spec-label">Engine (Stock)</span><span class="spec-value">VR38DETT 3.8L V6 Twin-Turbo</span></div>
+        <div class="spec-item"><span class="spec-label">Stock HP / TQ</span><span class="spec-value">545 HP / 463 lb-ft</span></div>
+        <div class="spec-item"><span class="spec-label">Transmission (Stock)</span><span class="spec-value">6-Speed Dual-Clutch (GR6)</span></div>
+        <div class="spec-item"><span class="spec-label">Drivetrain</span><span class="spec-value">ATTESA E-TS AWD</span></div>
+        <div class="spec-item"><span class="spec-label">0-60 mph (Stock)</span><span class="spec-value">2.7 seconds</span></div>
+        <div class="spec-item"><span class="spec-label">Top Speed (Stock)</span><span class="spec-value">196 mph</span></div>
+        <div class="spec-item"><span class="spec-label">Curb Weight</span><span class="spec-value">3,836 lbs</span></div>
+        <div class="spec-item"><span class="spec-label">Title</span><span class="spec-value">Clean</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL BUILD SHEET -->
+  <section>
+    <h2>Complete Build Sheet — Modifications</h2>
+    <p style="color: #888; margin-bottom: 16px;">Car was sent to Taylor'd Tuning in stock configuration. ~$70K in documented build work (invoices available).</p>
+    <div class="card">
+      <div class="mod-category">
+        <h3>🔧 Engine &amp; Performance</h3>
+        <ul>
+          <li>RDE Stage 2 3.8L VR38 Long Block (fully built)</li>
+          <li>Boost Logic Intake Manifold</li>
+          <li>Boost Logic AOS (Air Oil Separator)</li>
+          <li>3.5 Inch Intake Kit</li>
+          <li>VVT Solenoids</li>
+          <li>NGK Spark Plugs</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>🌀 Twin Turbo System</h3>
+        <ul>
+          <li>RDE 1000 Turbochargers (pair)</li>
+          <li>Turbo Inlets</li>
+          <li>Copper Hose Fittings for Turbos</li>
+          <li>Race Intercooler Kit</li>
+          <li>TiAL BOVs (Blow-Off Valves)</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>⛽ Fuel System</h3>
+        <ul>
+          <li>Injector Dynamics ID1700X Fuel Injectors</li>
+          <li>Fore Innovations Level 4 Fuel System</li>
+          <li>Flex Fuel Kit</li>
+          <li>E85 Setup</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>💨 Exhaust</h3>
+        <ul>
+          <li>Boost Logic 4" Cat-Back with Mid-Pipe</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>⚙️ Transmission &amp; Drivetrain</h3>
+        <ul>
+          <li>ShepTrans Stage 2.5 6-Speed Dual Clutch Transmission + New 2-6 Gears, Seal Upgrade, and Thrust Plate</li>
+          <li>Transmission Brace</li>
+          <li>Transmission Catch Can</li>
+          <li>Driveshaft Shop (DSS) Pro-Level Rear Axle Kit</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>🖥️ Tuning, ECU &amp; Electronics</h3>
+        <ul>
+          <li>EcuTek ECU — tuned by Taylor Curtis (Taylor'd Tuning)</li>
+          <li>3 switchable maps: 750 WHP / 850 WHP / 1,021 WHP</li>
+          <li>AMS 4 Port Boost Controller</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>❄️ Cooling System</h3>
+        <ul>
+          <li>Coolant Tank</li>
+          <li>Oil, Coolant, Filters Service (completed)</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>🛞 Tires &amp; Brakes</h3>
+        <ul>
+          <li>New Tires</li>
+          <li>Brand New Brake Pads &amp; Rotors</li>
+          <li>Parking Brake Shoes and Hardware</li>
+        </ul>
+      </div>
+      <div class="mod-category">
+        <h3>🏎️ Exterior</h3>
+        <ul>
+          <li>Carbon Duck Bill Trunk</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAYLOR'D TUNING CONTACT -->
+  <section>
+    <div class="contact-box">
+      <h2>Taylor'd Tuning — Builder &amp; Tuner</h2>
+      <p style="color: #ccc; margin-bottom: 16px;">17+ years experience. AWD dyno shop (Mainline). Specializes in GTR, Subaru, and high-performance tuning. Operated by Taylor Curtis.</p>
+      <div class="contact-detail"><span class="icon">📍</span> <strong>Address:</strong>&nbsp; 655 New Shackle Island Rd, Suite A, Hendersonville, TN 37075</div>
+      <div class="contact-detail"><span class="icon">📞</span> <strong>Phone:</strong>&nbsp; <a href="tel:+16153595203">(615) 359-5203</a> &nbsp;/&nbsp; <a href="tel:+16154034975">(615) 403-4975</a></div>
+      <div class="contact-detail"><span class="icon">✉️</span> <strong>Email (Tuning):</strong>&nbsp; <a href="mailto:tuning@taylordtuning.com">tuning@taylordtuning.com</a></div>
+      <div class="contact-detail"><span class="icon">✉️</span> <strong>Email (Sales):</strong>&nbsp; <a href="mailto:sales@taylordtuning.com">sales@taylordtuning.com</a></div>
+      <div class="contact-detail"><span class="icon">🌐</span> <strong>Website:</strong>&nbsp; <a href="https://taylordtuning.com" target="_blank">taylordtuning.com</a></div>
+      <div class="contact-detail"><span class="icon">📘</span> <strong>Facebook:</strong>&nbsp; <a href="https://www.facebook.com/Taylordtuning" target="_blank">facebook.com/Taylordtuning</a></div>
+      <div class="contact-detail"><span class="icon">📸</span> <strong>Instagram:</strong>&nbsp; <a href="https://www.instagram.com/taylordtuning/" target="_blank">@taylordtuning</a></div>
+    </div>
+  </section>
+
+  <!-- KEY NOTES FOR MECHANIC -->
+  <section>
+    <h2>Key Notes for Mechanic</h2>
+    <div class="card">
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>Engine:</strong> NOT stock — RDE Stage 2 fully built long block. Stock VR38 internals replaced. AOS installed.</li>
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>Turbos:</strong> RDE 1000s replace factory IHI turbos. Significantly larger. TiAL BOVs, copper hose fittings, aftermarket turbo inlets.</li>
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>Transmission:</strong> ShepTrans Stage 2.5 with new 2-6 gears, seal upgrade, thrust plate. Trans brace + catch can added. NOT a stock GR6.</li>
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>Fuel:</strong> Flex fuel / E85 capable. ID1700X injectors (much larger than stock). Fore Innovations Level 4 fuel system.</li>
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>ECU:</strong> EcuTek flashed with 3 custom maps. AMS 4 Port Boost Controller. Do NOT reset or reflash without contacting Taylor'd Tuning.</li>
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>Exhaust:</strong> Boost Logic 4" cat-back — catless race setup.</li>
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>Rear Axles:</strong> Driveshaft Shop (DSS) pro-level — upgraded for 1,000+ WHP.</li>
+        <li style="padding: 8px 0; border-bottom: 1px solid #222;">⚠️ <strong>Cooling:</strong> Aftermarket coolant tank. Oil/coolant/filters serviced.</li>
+        <li style="padding: 8px 0;">⚠️ <strong>Exterior:</strong> Carbon duck bill trunk (aftermarket).</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>Prepared for mechanic reference — March 8, 2026</p>
+    <p>Vehicle Owner: Johnathan Eaddy</p>
+    <p>For build questions, contact Taylor'd Tuning: (615) 359-5203 / tuning@taylordtuning.com</p>
+  </div>
+
+</div>
+
+<script>
+  const galleryImages = document.querySelectorAll('.photo-gallery img');
+  const allSrcs = Array.from(galleryImages).map(img => img.src);
+  let currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    document.getElementById('lightbox-img').src = allSrcs[currentIndex];
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function navigateLightbox(direction) {
+    currentIndex = (currentIndex + direction + allSrcs.length) % allSrcs.length;
+    document.getElementById('lightbox-img').src = allSrcs[currentIndex];
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+</script>
+
+</body>
+</html>
